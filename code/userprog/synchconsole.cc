@@ -111,7 +111,7 @@ void SynchConsoleOutput::PutInt(int val){
     char str[20];
     int idx = 0;
     
-    sprintf(str, "%d\n\0", val); //simply for trace code
+    sprintf(str, "%d\n\0", val); // 轉成 char array
 
 
     lock->Acquire();
