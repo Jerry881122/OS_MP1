@@ -107,20 +107,17 @@ SynchConsoleOutput::PutChar(char ch)
 }
 
 void SynchConsoleOutput::PutInt(int val){
-
     char str[20];
-    int idx = 0;
-    
     sprintf(str, "%d\n\0", val); // 轉成 char array
 
-
-    lock->Acquire();
-    consoleOutput->PutString(str);
-    waitFor->P();
+    
+    lock->Acquire();    // 取得 lock
+    int idx = 0;
+    while (str[idx] != '\0'){ 
+        consoleOutput->PutChar(str[idx++]); //輸出
+        waitFor->P();
+    }
     lock->Release();
-
-
-
 }
 
 //----------------------------------------------------------------------
